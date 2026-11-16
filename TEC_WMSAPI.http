@@ -1,0 +1,6 @@
+@TEC_WMSAPI_HostAddress = http://localhost:5015
+
+GET {{TEC_WMSAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
