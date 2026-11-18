@@ -214,9 +214,9 @@ namespace TEC_WMSAPI.Services
         public async Task<string> UpdatePickingQty(Update dto)
         {
 
-            Log.Information("spName", "TEC_GIRI_0124_PickingQtyUpdate");
+            Log.Information("spName", "TEC_RMART_0124_PickingQtyUpdate");
             await ExecuteNonQuery(
-                 "TEC_GIRI_0124_PickingQtyUpdate",
+                 "TEC_RMART_0124_PickingQtyUpdate",
                  dto.ItemCode,
                  dto.PicklistNo,
                  dto.StockEntry,
@@ -230,9 +230,9 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> GetAllSortingPickList(string Type)
         {
 
-            Log.Information("spName", "TEC_GIRI_0123_GetSortingPicklist");
+            Log.Information("spName", "TEC_RMART_0123_GetSortingPicklist");
             return await ExecuteDataTable(
-                "TEC_GIRI_0123_GetSortingPicklist",Type
+                "TEC_RMART_0123_GetSortingPicklist",Type
             );
         }
 
@@ -245,7 +245,7 @@ namespace TEC_WMSAPI.Services
                 using var conn = new OdbcConnection(_connection.ConnectionString);
                 await conn.OpenAsync();
 
-                string query = $"CALL {_webDbName1}.\"TEC_GIRI_00125_GETCONFIRMDISPATCHLIST\"(?)";
+                string query = $"CALL {_webDbName1}.\"TEC_RMART_00125_GETCONFIRMDISPATCHLIST\"(?)";
 
                 using var cmd = new OdbcCommand(query, conn);
 
@@ -275,7 +275,7 @@ namespace TEC_WMSAPI.Services
                 using var conn = new OdbcConnection(_connection.ConnectionString);
                 await conn.OpenAsync();
 
-                string query = $@"CALL {_webDbName1}.""TEC_GIRI_00124_GENERATECONFIRMDISPATCHDOCUMENT""(?, ?, ?, ?, ?, ?)";
+                string query = $@"CALL {_webDbName1}.""TEC_RMART_00124_GENERATECONFIRMDISPATCHDOCUMENT""(?, ?, ?, ?, ?, ?)";
 
                 using var cmd = new OdbcCommand(query, conn);
 
@@ -320,7 +320,7 @@ namespace TEC_WMSAPI.Services
                 using var conn = new OdbcConnection(_connection.ConnectionString);
                 await conn.OpenAsync();
 
-                string query = $@"CALL {_webDbName1}.""TEC_GIRI_00126_VALIDATE_CARTON_DISPATCH""(?, ?, ?)";
+                string query = $@"CALL {_webDbName1}.""TEC_RMART_00126_VALIDATE_CARTON_DISPATCH""(?, ?, ?)";
 
                 using var cmd = new OdbcCommand(query, conn);
 
@@ -479,7 +479,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetDevice started | DeviceId:{DeviceId}", Deviceid);
 
-                string spName = "TEC_GIRI_0125_GetDeviceLocation";
+                string spName = "TEC_RMART_0125_GetDeviceLocation";
 
                 string query = $"CALL {_webDbName1}.\"{spName}\"(?)";
                 Log.Information("GetDevice query:", query);
@@ -530,7 +530,7 @@ namespace TEC_WMSAPI.Services
                 await conn.OpenAsync();
 
                 using var cmd = new OdbcCommand(
-                    $"CALL {_webDbName1}.\"TEC_GIRI_0123_GetSortingPicklist_1\"(?,?,?,?,?)",
+                    $"CALL {_webDbName1}.\"TEC_RMART_0123_GetSortingPicklist_1\"(?,?,?,?,?)",
                     conn);
 
                 cmd.Parameters.AddWithValue("@Type", request.Type);

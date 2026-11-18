@@ -41,7 +41,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Start CreateLayer");
 
-                string sp = "TEC_GIRI_0031_CREATE_LAYER";
+                string sp = "TEC_RMART_0031_CREATE_LAYER";
                 Log.Information("CreateLayer :sp", sp);
                 Log.Information("CreateLayer :Parameters", dto.WarehouseId,
                    dto.Layer1,
@@ -92,7 +92,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Start UpdateLayer");
 
-                string sp = "TEC_GIRI_0032_UPDATE_LAYER";
+                string sp = "TEC_RMART_0032_UPDATE_LAYER";
                 Log.Information("UpdateLayer :sp", sp);
                 Log.Information("UpdateLayer :Parameters", dto.WarehouseId,
                 dto.Layer1,
@@ -142,7 +142,7 @@ namespace TEC_WMSAPI.Services
             try
             {
                 Log.Information("Start GetLayer");
-                string sp = "TEC_GIRI_0033_GET_LAYER";
+                string sp = "TEC_RMART_0033_GET_LAYER";
                 Log.Information("GetLayer :sp", sp);
                 Log.Information("UpdateLayer :Parameters{layerId }", layerId);
                 string query = $"CALL {_webDbName}.\"{sp}\"(?)";
@@ -176,7 +176,7 @@ namespace TEC_WMSAPI.Services
             try
             {
                 Log.Information("Start GetAllLayer");
-                string sp = "TEC_GIRI_0035_GET_ALL_LAYER";
+                string sp = "TEC_RMART_0035_GET_ALL_LAYER";
                 Log.Information("GetAllLayer :sp", sp);
                 Log.Information("GetAllLayer :Parameters{warehouseId }", warehouseId);
              
@@ -212,7 +212,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Start DeleteLayer");
 
-                string sp = "TEC_GIRI_0034_DELETE_LAYER";
+                string sp = "TEC_RMART_0034_DELETE_LAYER";
                 Log.Information("DeleteLayer :sp", sp);
                 Log.Information("DeleteLayer :Parameters{layerId }", layerId);
                 string query = $"CALL {_webDbName}.\"{sp}\"(?)";

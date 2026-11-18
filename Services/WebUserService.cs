@@ -40,7 +40,7 @@ namespace TEC_WMSAPI.Services
                 string perms = request.web_permission != null ? string.Join(",", request.web_permission) : "";
 
                 // 7 parameters
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI012_Create_WebUser"" (?, ?, ?, ?, ?, ?, ?)";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART012_Create_WebUser"" (?, ?, ?, ?, ?, ?, ?)";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
 
                 cmd.Parameters.AddWithValue("@username", request.username);
@@ -71,7 +71,7 @@ namespace TEC_WMSAPI.Services
                 string perms = request.web_permission != null ? string.Join(",", request.web_permission) : "";
 
                 // 7 parameters
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI013_Update_WebUser"" (?, ?, ?, ?, ?, ?, ?)";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART013_Update_WebUser"" (?, ?, ?, ?, ?, ?, ?)";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
 
                 cmd.Parameters.AddWithValue("@id", request.id);
@@ -99,7 +99,7 @@ namespace TEC_WMSAPI.Services
                 using var conn = new OdbcConnection(_connection.ConnectionString);
                 await conn.OpenAsync();
 
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI014_Delete_WebUser"" (?)";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART014_Delete_WebUser"" (?)";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
                 cmd.Parameters.AddWithValue("@id", id);
 
@@ -120,7 +120,7 @@ namespace TEC_WMSAPI.Services
                 using var conn = new OdbcConnection(_connection.ConnectionString);
                 await conn.OpenAsync();
 
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI015_GetAll_WebUsers"" ()";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART015_GetAll_WebUsers"" ()";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
 
                 var users = new List<Dictionary<string, object>>();

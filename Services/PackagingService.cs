@@ -65,7 +65,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GenerateBarcode started | WarehouseId:{WarehouseId}, Qty:{Qty}", model.WarehouseId, model.Quntity);
 
-                string spName = "TEC_GIRI_0013_GENERATE_BARCODE";
+                string spName = "TEC_RMART_0013_GENERATE_BARCODE";
 
                 Log.Information("Starting GenerateBarcode. Parameters:{PackageType},{WarehouseId},{Whscode},{Whscode}:", model.PackageType, model.WarehouseId, model.Whscode, model.Whscode);
 
@@ -123,7 +123,7 @@ namespace TEC_WMSAPI.Services
                 Log.Information("CreatePackaging started");
                 Log.Information("Starting GenerateBarcode. Parameters:{PackageType},{Barcode},{WarehouseId},{Whscode},{Status}", model.PackageType, model.Barcode, model.WarehouseId, model.Whscode, model.Status);
 
-                string spName = "TEC_GIRI_0014_CREATE_PACKAGING";
+                string spName = "TEC_RMART_0014_CREATE_PACKAGING";
                 Log.Information("CreatePackaging:spName", spName);
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?,?,?,?)";
@@ -165,7 +165,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("CreatePackageMAS started");
                 Log.Information("Starting GenerateBarcode. Parameters:{PackageName},{PackageCode}", model.PackageName, model.PackageCode);
-                string spName = "TEC_GIRI_0115_PAC_MAS_SAVE_UPDATE";
+                string spName = "TEC_RMART_0115_PAC_MAS_SAVE_UPDATE";
                 Log.Information("CreatePackageMAS:spName", spName);
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?,?)";
                 Log.Information("CreatePackageMAS:query", query);
@@ -204,7 +204,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetPackaging started | PackagingId:{PackagingId}", packagingId);
 
-                string spName = "TEC_GIRI_0015_GET_PACKAGING";
+                string spName = "TEC_RMART_0015_GET_PACKAGING";
                 Log.Information("GetPackaging:spName", spName);
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("GetPackaging:query", query);
@@ -239,7 +239,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetPackMASByID started | PackagingId:{PackagingId}", packagingId);
 
-                string spName = "TEC_GIRI_0118_GET_PACKBYID";
+                string spName = "TEC_RMART_0118_GET_PACKBYID";
                 Log.Information("GetPackMASByID:spName", spName);
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("GetPackMASByID:query", query);
@@ -276,7 +276,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetAllPackagings started");
 
-                string spName = "TEC_GIRI_0016_GET_ALL_PACKAGINGS";
+                string spName = "TEC_RMART_0016_GET_ALL_PACKAGINGS";
                 Log.Information("GetAllPackagings:spName", spName);
                 string query = $"CALL {_webDbName}.\"{spName}\"()";
                 Log.Information("GetAllPackagings:query", query);
@@ -309,7 +309,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetAllPacMas started");
 
-                string spName = "TEC_GIRI_0117_GET_ALL_PACKAGEMAS";
+                string spName = "TEC_RMART_0117_GET_ALL_PACKAGEMAS";
                 Log.Information("GetAllPacMas:spName", spName);
                 string query = $"CALL {_webDbName}.\"{spName}\"()";
                 Log.Information("GetAllPacMas:query", query);
@@ -344,7 +344,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeletePackaging started | PackagingId:{PackagingId}", packagingId);
 
-                string spName = "TEC_GIRI_0017_DELETE_PACKAGING";
+                string spName = "TEC_RMART_0017_DELETE_PACKAGING";
                 Log.Information("DeletePackaging:spName", spName);
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("DeletePackaging:query", query);
@@ -376,7 +376,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeletePackageMas started | PackagingId:{PackagingId}", packagingId);
 
-                string spName = "TEC_GIRI_0116_DELETE_PACKAGE_MAS";
+                string spName = "TEC_RMART_0116_DELETE_PACKAGE_MAS";
                 Log.Information("DeletePackageMas:spName", spName);
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("DeletePackageMas:query", query);
@@ -409,7 +409,7 @@ namespace TEC_WMSAPI.Services
                 "Executing {funcName}",
                 funcName);
 
-            string spName = "TEC_GIRI_0113_GENERATE_PRN_STICKER";
+            string spName = "TEC_RMART_0113_GENERATE_PRN_STICKER";
             Log.Information("GeneratePrintQRCodeFile:spName", spName);
             List<PrintQRCodeModel> qrModels = new();
             Log.Information("GeneratePrintQRCodeFile:Parameters:{Field1},{Field2},{Field3},{Field4},{Field5}", printRequestModel.Field1, printRequestModel.Field2, printRequestModel.Field3, printRequestModel.Field4, printRequestModel.Field5);
@@ -530,7 +530,7 @@ namespace TEC_WMSAPI.Services
                 Log.Information("GetBarcodeDispatchReport started | Whscode:{Whscode}, From:{From}, To:{To}, BarcodeStatus:{BStatus}, ProcessStatus:{PStatus}, OutwardId:{OutwardId}",
                     whscode, fromDate, toDate, barcodeStatus, processStatus, outwardHeaderId);
 
-                string spName = "TEC_GIRI_0014_BARCODE_DISPATCH_REPORT";
+                string spName = "TEC_RMART_0014_BARCODE_DISPATCH_REPORT";
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?,?,?,?,?,?)";
 
                 using OdbcConnection conn = new OdbcConnection(_connection.ConnectionString);

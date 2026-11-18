@@ -54,7 +54,7 @@ namespace TEC_WMSAPI.Services
                 "CreateItem started | WarehouseId: {WarehouseId}, OpenQuantity: {OpenQuantity}, CurrentQuantity: {CurrentQuantity}",
                 item.WarehouseId, item.OpenQuantity, item.CurrentQuantity);
 
-                string spName = "TEC_GIRI_006_CREATE_ITEM";
+                string spName = "TEC_RMART_006_CREATE_ITEM";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?,?)";
 
@@ -97,7 +97,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetItem started | ItemId: {ItemId}", itemId);
 
-                string spName = "TEC_GIRI_007_GET_ITEM";
+                string spName = "TEC_RMART_007_GET_ITEM";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
 
@@ -139,7 +139,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetAllItems started | WarehouseId: {WarehouseId}, Search: {Search}", warehouseId, search);
 
-                string spName = "TEC_GIRI_008_GET_ALL_ITEMS";
+                string spName = "TEC_RMART_008_GET_ALL_ITEMS";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?)";
 
@@ -183,7 +183,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeleteItem started | ItemId:{ItemId}", itemId);
 
-                string spName = "TEC_GIRI_009_DELETE_ITEM";
+                string spName = "TEC_RMART_009_DELETE_ITEM";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
 
@@ -221,7 +221,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("CreateCapacity started | ItemId:{ItemId}, LocationId:{LocationId}, FloorId:{FloorId}", capacity.ItemId, capacity.LocationId, capacity.FloorId);
 
-                string spName = "TEC_GIRI_0010_CREATE_CAPACITY";
+                string spName = "TEC_RMART_0010_CREATE_CAPACITY";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?,?,?,?,?)";
 
@@ -269,7 +269,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetCapacity started | CapacityId:{CapacityId}", capacityId);
 
-                string spName = "TEC_GIRI_0011_GET_CAPACITY";
+                string spName = "TEC_RMART_0011_GET_CAPACITY";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
 
@@ -309,7 +309,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeleteCapacity started | CapacityId:{CapacityId}", capacityId);
 
-                string spName = "TEC_GIRI_0012_DELETE_CAPACITY";
+                string spName = "TEC_RMART_0012_DELETE_CAPACITY";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
 
@@ -479,7 +479,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetLocationDetails started | ItemCode:{ItemCode}", itemCode);
 
-                string spName = "TEC_GIRI_0121_GetItemLocation";
+                string spName = "TEC_RMART_0121_GetItemLocation";
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
 
                 using var conn = new OdbcConnection(_connection.ConnectionString);
@@ -532,7 +532,7 @@ namespace TEC_WMSAPI.Services
                     "UpdateQTY started | Type1:{Type1}, Type2:{Type2}, Type3:{Type3}, Type4:{Type4}, Type5:{Type5}",
                     type1, type2, type3, type4, type5);
 
-                string spName = "TEC_GIRI_0121_UpdateQtry";
+                string spName = "TEC_RMART_0121_UpdateQtry";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?,?,?,?)";
 

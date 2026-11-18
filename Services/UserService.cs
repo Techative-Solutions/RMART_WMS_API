@@ -54,7 +54,7 @@ namespace TEC_WMSAPI.Services
         public async Task<ApiRes> CreateUser(CreateUserRequest request)
         {
             string functionName = "CreateOrUpdateUser";
-            string spName = "TEC_GIRI_001_CreateOrUpdate_User";
+            string spName = "TEC_RMART_001_CreateOrUpdate_User";
 
             try
             {
@@ -212,7 +212,7 @@ namespace TEC_WMSAPI.Services
                             userId);
 
                         using var permCmd = new OdbcCommand(
-                            $@"CALL ""{_webDbName}"".""TEC_GIRI_0070_Insert_UserPermission"" (?, ?, ?)",
+                            $@"CALL ""{_webDbName}"".""TEC_RMART_0070_Insert_UserPermission"" (?, ?, ?)",
                             connection);
                         var pUserId = permCmd.Parameters.Add("@userid", OdbcType.VarChar);
                         var pType = permCmd.Parameters.Add("@operation_type", OdbcType.VarChar);
@@ -1034,7 +1034,7 @@ namespace TEC_WMSAPI.Services
         userid);
 
                 // 3️⃣ Call stored procedure to save OTP
-                string query = @$"CALL ""{_webDbName}"".""TEC_GIRI_0071_OTP_Sent"" (?, ?)";
+                string query = @$"CALL ""{_webDbName}"".""TEC_RMART_0071_OTP_Sent"" (?, ?)";
                 using var command = new OdbcCommand(query, conn);
                 command.CommandType = CommandType.Text;
                 command.Parameters.Add("@p_userid", OdbcType.VarChar).Value = userid;
@@ -1105,7 +1105,7 @@ namespace TEC_WMSAPI.Services
                 if (!PasswordHelper.IsOtpValid(storedOtp, otp))
                     return new ApiRes { status = false, message = "Failed", data = "Wrong OTP or OTP Expired" };
 
-                string spQuery = @$"CALL {_webDbName}.""TEC_GIRI_0072_OTP_Verify"" (?, ?, ?, ?)";
+                string spQuery = @$"CALL {_webDbName}.""TEC_RMART_0072_OTP_Verify"" (?, ?, ?, ?)";
 
                 using var spCommand = new OdbcCommand(spQuery, _connection);
                 spCommand.CommandType = CommandType.Text;
@@ -1184,7 +1184,7 @@ namespace TEC_WMSAPI.Services
            functionName,
            permission_id,
            req.OperationType);
-                var spQuery = @$"CALL {_webDbName}.""TEC_GIRI0073_Update_Permission"" (?, ?, ?)";
+                var spQuery = @$"CALL {_webDbName}.""TEC_RMART0073_Update_Permission"" (?, ?, ?)";
                 using var conn = _db.GetConnection();
                 Log.Information(
            "{Function} database connection opened. PermissionId={PermissionId}",
@@ -1196,7 +1196,7 @@ namespace TEC_WMSAPI.Services
                 cmd.Parameters.Add(new OdbcParameter { Value = req.OperationType });
                 cmd.Parameters.Add(new OdbcParameter { Value = JsonConvert.SerializeObject(req.OperationPages) });
                 Log.Information(
-            "{Function} executing stored procedure TEC_GIRI0073_Update_Permission. PermissionId={PermissionId}",
+            "{Function} executing stored procedure TEC_RMART0073_Update_Permission. PermissionId={PermissionId}",
             functionName,
             permission_id);
                 await cmd.ExecuteNonQueryAsync();
@@ -1302,7 +1302,7 @@ namespace TEC_WMSAPI.Services
                     // 3. Stored procedure call (if exists)
                     try
                     {
-                        using (var cmd = new OdbcCommand($"CALL {_webDbName}.\"TEC_GIRI007_Delete_User\"(?)", conn))
+                        using (var cmd = new OdbcCommand($"CALL {_webDbName}.\"TEC_RMART007_Delete_User\"(?)", conn))
                         {
                             cmd.CommandType = CommandType.Text;
                             cmd.Parameters.AddWithValue("@p1", userId);
@@ -1311,13 +1311,13 @@ namespace TEC_WMSAPI.Services
                     }
                     catch (Exception spEx)
                     {
-                        Log.Warning(spEx, "{Function} procedure TEC_GIRI007_Delete_User warning: {Msg}", functionName, spEx.Message);
+                        Log.Warning(spEx, "{Function} procedure TEC_RMART007_Delete_User warning: {Msg}", functionName, spEx.Message);
                     }
 
                     // 4. Activity log with safe string path
                     try
                     {
-                        using (var cmd = new OdbcCommand($"CALL {_webDbName}.\"TEC_GIRI0074_Log_Activity\"(?, ?, ?, ?, ?, ?)", conn))
+                        using (var cmd = new OdbcCommand($"CALL {_webDbName}.\"TEC_RMART0074_Log_Activity\"(?, ?, ?, ?, ?, ?)", conn))
                         {
                             cmd.CommandType = CommandType.Text;
                             cmd.Parameters.AddWithValue("@p1", userId);
@@ -1331,7 +1331,7 @@ namespace TEC_WMSAPI.Services
                     }
                     catch (Exception logEx)
                     {
-                        Log.Warning(logEx, "{Function} procedure TEC_GIRI0074_Log_Activity warning: {Msg}", functionName, logEx.Message);
+                        Log.Warning(logEx, "{Function} procedure TEC_RMART0074_Log_Activity warning: {Msg}", functionName, logEx.Message);
                     }
                 }
 
@@ -1377,7 +1377,7 @@ namespace TEC_WMSAPI.Services
            functionName,
            request.type,
            request.screenName);
-                string spName = "TEC_GIRI_0114_Common_History_Details";
+                string spName = "TEC_RMART_0114_Common_History_Details";
                 string query = $"CALL {_webDbName}.{spName}(?,?)";
                 using var connection = new OdbcConnection(_connection.ConnectionString);
                 {
@@ -1445,7 +1445,7 @@ namespace TEC_WMSAPI.Services
         public async Task<ApiRes> SaveWebUser(WebUserRequest request)
         {
             string functionName = "SaveWebUser";
-            string spName = "TEC_GIRI_00128_SAVE_WEBUSER";
+            string spName = "TEC_RMART_00128_SAVE_WEBUSER";
 
             try
             {
@@ -1510,7 +1510,7 @@ namespace TEC_WMSAPI.Services
 
         public async Task<ApiRes> GetWebUserById(int userId)
         {
-            string spName = "TEC_GIRI_00130_GET_WEBUSER_BY_ID";
+            string spName = "TEC_RMART_00130_GET_WEBUSER_BY_ID";
 
             try
             {
@@ -1574,7 +1574,7 @@ namespace TEC_WMSAPI.Services
         }
         public async Task<ApiRes> GetAllWebUsers()
         {
-            string spName = "TEC_GIRI_00129_GETALL_WEBUSER";
+            string spName = "TEC_RMART_00129_GETALL_WEBUSER";
 
             try
             {
@@ -1635,7 +1635,7 @@ namespace TEC_WMSAPI.Services
         public async Task<ApiRes> DeleteWebUserById(int userId)
         {
             string functionName = "DeleteWebUserById";
-            string spName = "TEC_GIRI_00131_DELETE_WEBUSER_BY_ID";
+            string spName = "TEC_RMART_00131_DELETE_WEBUSER_BY_ID";
 
             try
             {

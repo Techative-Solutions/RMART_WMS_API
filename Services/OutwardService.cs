@@ -56,7 +56,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Starting ItemScan. Barcode:{Barcode}, GRPO:{GRPO}", barcode, grpoDocEntry);
 
-                string sp = "TEC_GIRI_0050_ITEM_SCAN";
+                string sp = "TEC_RMART_0050_ITEM_SCAN";
                 Log.Information("spName", sp);
 
                 return await ExecuteDataTable(sp, barcode, grpoDocEntry);
@@ -77,7 +77,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Starting GetAllOutward");
 
-                string sp = "TEC_GIRI_0051_GET_ALL_OUTWARD";
+                string sp = "TEC_RMART_0051_GET_ALL_OUTWARD";
                 Log.Information("spName", sp);
 
                 return await ExecuteDataTable(sp);
@@ -97,7 +97,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Starting CreateDispatch");
 
-                string sp = "TEC_GIRI_0052_CREATE_DISPATCH";
+                string sp = "TEC_RMART_0052_CREATE_DISPATCH";
                 Log.Information("spName", sp);
 
                 await ExecuteNonQuery(
@@ -138,7 +138,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Updating Dispatch {DispatchId}", dispatchId);
 
-                string sp = "TEC_GIRI_0053_UPDATE_DISPATCH";
+                string sp = "TEC_RMART_0053_UPDATE_DISPATCH";
                 Log.Information("spName", sp);
 
                 await ExecuteNonQuery(
@@ -175,9 +175,9 @@ namespace TEC_WMSAPI.Services
             try
             {
                 Log.Information("Getting Dispatch {DispatchId}", dispatchId);
-                Log.Information("spName", "TEC_GIRI_0054_GET_DISPATCH");
+                Log.Information("spName", "TEC_RMART_0054_GET_DISPATCH");
 
-                return await ExecuteDataTable("TEC_GIRI_0054_GET_DISPATCH", dispatchId);
+                return await ExecuteDataTable("TEC_RMART_0054_GET_DISPATCH", dispatchId);
 
             }
             catch (Exception ex)
@@ -195,9 +195,9 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("UpdateDispatchStatus");
                 Log.Information("Getting Dispatch {DispatchId}", dispatchId, "{status}", status);
-                Log.Information("spName", "TEC_GIRI_0055_UPDATE_DISPATCH_STATUS");
+                Log.Information("spName", "TEC_RMART_0055_UPDATE_DISPATCH_STATUS");
                 await ExecuteNonQuery(
-                    "TEC_GIRI_0055_UPDATE_DISPATCH_STATUS",
+                    "TEC_RMART_0055_UPDATE_DISPATCH_STATUS",
                     dispatchId,
                     status);
 
@@ -224,10 +224,10 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("UpdatestatuswithQuantity: dispatchId:{dispatchId}, status:{status}, Qty:{Qty}, ConfirmQty:{ConfirmQty}",
                     dispatchId, status, Qty, ConfirmQty);
-                Log.Information("spName: TEC_GIRI_00119_UPDATE_DISPATCH_WITH_QTY");
+                Log.Information("spName: TEC_RMART_00119_UPDATE_DISPATCH_WITH_QTY");
 
                 await ExecuteNonQuery(
-                    "TEC_GIRI_00119_UPDATE_DISPATCH_WITH_QTY",
+                    "TEC_RMART_00119_UPDATE_DISPATCH_WITH_QTY",
                     dispatchId,
                     status ?? "",
                     Qty ?? "",
@@ -250,10 +250,10 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("UpdateDispatchFinal");
                 Log.Information("Getting Dispatch {barCode}", barCode, "{Type}", Type);
-                Log.Information("spName", "TEC_GIRI_00120_UPDATE_DISPATCH_FINAL");
+                Log.Information("spName", "TEC_RMART_00120_UPDATE_DISPATCH_FINAL");
 
                 await ExecuteNonQuery(
-                    "TEC_GIRI_00120_UPDATE_DISPATCH_FINAL",
+                    "TEC_RMART_00120_UPDATE_DISPATCH_FINAL",
                     barCode,
                      Type ?? ""
             );
@@ -276,9 +276,9 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Getting all dispatch");
                 Log.Information("Getting Dispatch {whscode}", whscode, "{cartonBarcode}", cartonBarcode);
-                Log.Information("spName", "TEC_GIRI_0056_GET_ALL_DISPATCH");
+                Log.Information("spName", "TEC_RMART_0056_GET_ALL_DISPATCH");
                 return await ExecuteDataTable(
-                    "TEC_GIRI_0056_GET_ALL_DISPATCH",
+                    "TEC_RMART_0056_GET_ALL_DISPATCH",
                     whscode ?? "",
                     cartonBarcode ?? "");
 
@@ -298,9 +298,9 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Deleting Dispatch {DispatchId}", dispatchId);
       
-                Log.Information("spName", "TEC_GIRI_0057_DELETE_DISPATCH");
+                Log.Information("spName", "TEC_RMART_0057_DELETE_DISPATCH");
 
-                await ExecuteNonQuery("TEC_GIRI_0057_DELETE_DISPATCH", dispatchId);
+                await ExecuteNonQuery("TEC_RMART_0057_DELETE_DISPATCH", dispatchId);
 
                 return "Deleted";
 
@@ -320,9 +320,9 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("AutoSortingScan started");
                 Log.Information("AutoSortingScan {locationBarcode}", locationBarcode, "{itemCode}", itemCode, "{docEntry}", docEntry);
-                Log.Information("spName", "TEC_GIRI_0058_AUTO_SORTING_SCAN");
+                Log.Information("spName", "TEC_RMART_0058_AUTO_SORTING_SCAN");
                 await ExecuteNonQuery(
-                    "TEC_GIRI_0058_AUTO_SORTING_SCAN",
+                    "TEC_RMART_0058_AUTO_SORTING_SCAN",
                     locationBarcode,
                     itemCode,
                     quantity,
@@ -343,17 +343,17 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> GetOnwardPicklist()
         {
             Log.Information("Method name", "GetOnwardPicklist");
-            Log.Information("spName", "TEC_GIRI_0059_GET_ONWARD_PICKLIST");
-            return await ExecuteDataTable("TEC_GIRI_0059_GET_ONWARD_PICKLIST");
+            Log.Information("spName", "TEC_RMART_0059_GET_ONWARD_PICKLIST");
+            return await ExecuteDataTable("TEC_RMART_0059_GET_ONWARD_PICKLIST");
         }
 
         // ================= GetManualPicklist =================
         public async Task<DataTable> GetManualPicklist(ManualPicklist dto)
         {
             Log.Information("Method name", "GetManualPicklist");
-            Log.Information("spName", "TEC_GIRI_0060_GET_MANUAL_PICKLIST");
+            Log.Information("spName", "TEC_RMART_0060_GET_MANUAL_PICKLIST");
 
-            return await ExecuteDataTable("TEC_GIRI_0060_GET_MANUAL_PICKLIST", dto.DocEntry);
+            return await ExecuteDataTable("TEC_RMART_0060_GET_MANUAL_PICKLIST", dto.DocEntry);
 
         }
 
@@ -362,8 +362,8 @@ namespace TEC_WMSAPI.Services
 
         {
             Log.Information("Method name", "AutoPicklist");
-            Log.Information("spName", "TEC_GIRI_0061_AUTO_PICKLIST");
-            return await ExecuteDataTable("TEC_GIRI_0061_AUTO_PICKLIST");
+            Log.Information("spName", "TEC_RMART_0061_AUTO_PICKLIST");
+            return await ExecuteDataTable("TEC_RMART_0061_AUTO_PICKLIST");
 
         }
 
@@ -371,10 +371,10 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> FinalScan(string itemCode, string docEntry)
         {
             Log.Information("Method name", "FinalScan");
-            Log.Information("spName", "TEC_GIRI_0062_FINAL_SCAN");
+            Log.Information("spName", "TEC_RMART_0062_FINAL_SCAN");
 
             Log.Information("FinalScan {itemCode}", itemCode, "{docEntry}", docEntry);
-            return await ExecuteDataTable("TEC_GIRI_0062_FINAL_SCAN", itemCode, docEntry);
+            return await ExecuteDataTable("TEC_RMART_0062_FINAL_SCAN", itemCode, docEntry);
 
         }
 
@@ -382,10 +382,10 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> GetFlowThrough(string? grpoDocEntry)
         {
             Log.Information("Method name", "GetFlowThrough");
-            Log.Information("spName", "TEC_GIRI_0063_GET_FLOWTHROUGH");
+            Log.Information("spName", "TEC_RMART_0063_GET_FLOWTHROUGH");
 
             Log.Information("GetFlowThrough {grpoDocEntry}", grpoDocEntry);
-            return await ExecuteDataTable("TEC_GIRI_0063_GET_FLOWTHROUGH", grpoDocEntry ?? "");
+            return await ExecuteDataTable("TEC_RMART_0063_GET_FLOWTHROUGH", grpoDocEntry ?? "");
 
         }
 
@@ -454,7 +454,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Starting GetAllDispatch");
 
-                string sp = "TEC_GIRI_0112_GET_ALL_DISPATCH";
+                string sp = "TEC_RMART_0112_GET_ALL_DISPATCH";
                 Log.Information("Method name", "GetAllDispatch");
                 Log.Information("spName", sp);
 
@@ -474,7 +474,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Starting GET_CHECKING_QUEUE");
 
-                string sp = "TEC_GIRI_00126_GET_CHECKING_QUEUE";
+                string sp = "TEC_RMART_00126_GET_CHECKING_QUEUE";
                 Log.Information("Method name", "GET_CHECKING_QUEUE");
                 Log.Information("spName", sp);
 
@@ -494,7 +494,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Starting GET_CARTON_DETAILS");
 
-                string sp = "TEC_GIRI_00127_GET_CARTON_DETAILS";
+                string sp = "TEC_RMART_00127_GET_CARTON_DETAILS";
                 Log.Information("Method name: {MethodName}", "GET_CARTON_DETAILS");
                 Log.Information("spName: {SP}", sp);
                 Log.Information("p_CartonBarCode: {p_CartonBarCode}", p_CartonBarCode);
@@ -514,7 +514,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("Starting GetAllDispatchAgain");
 
-                string sp = "TEC_GIRI_0122_GetAllDispatch";
+                string sp = "TEC_RMART_0122_GetAllDispatch";
                 Log.Information("Method name: {MethodName}", "GetAllDispatchAgain");
                 Log.Information("spName: {SP}", sp);
                 Log.Information("grpoDocEntry: {grpoDocEntry}", grpoDocEntry);

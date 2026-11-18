@@ -62,7 +62,7 @@ namespace TEC_WMSAPI.Services
             {
                 // 1. Create Header and get generated HEADER_ID
                 int headerId = await ExecuteHeaderProcedure(
-                    "TEC_GIRI_0100_CREATE_GIN",
+                    "TEC_RMART_0100_CREATE_GIN",
                     header.WarehouseId,
                     header.GatePassNumber,
                     header.GrpoDocEntry,
@@ -74,7 +74,7 @@ namespace TEC_WMSAPI.Services
                 foreach (var line in header.Lines)
                 {
                     await ExecuteNonQuery(
-                        "TEC_GIRI_0101_CREATE_GIN_LINE",
+                        "TEC_RMART_0101_CREATE_GIN_LINE",
                         headerId,
                         line.DocNumber,
                         line.DocEntry,
@@ -104,10 +104,10 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> ItemScan(string barcode)
         {
             Log.Information("Starting ItemScan. barcode: {barcode}", barcode);
-            Log.Information("spName: TEC_GIRI_0104_ITEM_SCAN");
+            Log.Information("spName: TEC_RMART_0104_ITEM_SCAN");
 
             return await ExecuteDataTable(
-                "TEC_GIRI_0104_ITEM_SCAN",
+                "TEC_RMART_0104_ITEM_SCAN",
                 barcode ?? string.Empty);
         }
 
@@ -115,10 +115,10 @@ namespace TEC_WMSAPI.Services
         public async Task<string> UpdateLineStatusByItem(string itemCode, int status)
         {
             Log.Information("Starting UpdateLineStatusByItem. itemCode:{itemCode}, status:{status}", itemCode, status);
-            Log.Information("spName: TEC_GIRI016_UPDATE_LINE_STATUS_BY_ITEM");
+            Log.Information("spName: TEC_RMART016_UPDATE_LINE_STATUS_BY_ITEM");
 
             await ExecuteNonQuery(
-                "TEC_GIRI016_UPDATE_LINE_STATUS_BY_ITEM",
+                "TEC_RMART016_UPDATE_LINE_STATUS_BY_ITEM",
                 itemCode ?? string.Empty,
                 status);
 
@@ -170,7 +170,7 @@ namespace TEC_WMSAPI.Services
         public async Task<string> UpdateHeader(int headerId, UpdateHeader dto)
         {
             await ExecuteNonQuery(
-                "TEC_GIRI_0101_UPDATE_HEADER",
+                "TEC_RMART_0101_UPDATE_HEADER",
                 headerId,
                 dto.WarehouseId,
                 dto.GatePassNumber,
@@ -188,9 +188,9 @@ namespace TEC_WMSAPI.Services
         public async Task<string> UpdateLine(int lineId, UpdateLine dto)
         {
             Log.Information("Starting UpdateLine. lineId:{lineId}, dto:{dto}", lineId, dto);
-            Log.Information("spName", "TEC_GIRI_0103_UPDATE_LINE");
+            Log.Information("spName", "TEC_RMART_0103_UPDATE_LINE");
             await ExecuteNonQuery(
-                 "TEC_GIRI_0103_UPDATE_LINE",
+                 "TEC_RMART_0103_UPDATE_LINE",
                  lineId,
                  dto.HeaderId,
                  dto.DocNumber,
@@ -213,9 +213,9 @@ namespace TEC_WMSAPI.Services
         {
             Log.Information("Starting LineStatus. lineId:{lineId}, status:{status}", lineId, status);
 
-            Log.Information("spName", "TEC_GIRI_0104_LINE_STATUS");
+            Log.Information("spName", "TEC_RMART_0104_LINE_STATUS");
             await ExecuteNonQuery(
-                "TEC_GIRI_0104_LINE_STATUS",
+                "TEC_RMART_0104_LINE_STATUS",
                 lineId,
                 status);
 
@@ -233,9 +233,9 @@ namespace TEC_WMSAPI.Services
                 dto.ItemCode,
                 dto.GrpoDocEntry);
 
-            Log.Information("spName", "TEC_GIRI_0105_PUTAWAY_LAYER");
+            Log.Information("spName", "TEC_RMART_0105_PUTAWAY_LAYER");
             await ExecuteNonQuery(
-                "TEC_GIRI_0105_PUTAWAY_LAYER",
+                "TEC_RMART_0105_PUTAWAY_LAYER",
                 dto.HeaderId,
                 dto.LineId,
                 dto.LocationBarcode,
@@ -254,9 +254,9 @@ namespace TEC_WMSAPI.Services
                 dto.ItemCode,
                 dto.GrpoDocEntry);
 
-            Log.Information("spName", "TEC_GIRI_0107_PUTAWAY_FLOOR");
+            Log.Information("spName", "TEC_RMART_0107_PUTAWAY_FLOOR");
             await ExecuteNonQuery(
-                "TEC_GIRI_0107_PUTAWAY_FLOOR",
+                "TEC_RMART_0107_PUTAWAY_FLOOR",
                 dto.HeaderId,
                 dto.LineId,
                 dto.LocationBarcode,
@@ -271,9 +271,9 @@ namespace TEC_WMSAPI.Services
         {
             Log.Information("Starting GetGin. ginId:{ginId}}", ginId);
 
-            Log.Information("spName", "TEC_GIRI_0107_GET_GIN");
+            Log.Information("spName", "TEC_RMART_0107_GET_GIN");
             return await ExecuteDataTable(
-                "TEC_GIRI_0107_GET_GIN",
+                "TEC_RMART_0107_GET_GIN",
                 ginId);
         }
 
@@ -283,10 +283,10 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> GetAllGin(int? ginType, int? status)
         {
             Log.Information("Starting GetAllGin. ginType:{ginType}, status:{status}", ginType, status);
-            Log.Information("spName: TEC_GIRI_0108_GET_ALL_GIN");
+            Log.Information("spName: TEC_RMART_0108_GET_ALL_GIN");
 
             return await ExecuteDataTable(
-                "TEC_GIRI_0108_GET_ALL_GIN",
+                "TEC_RMART_0108_GET_ALL_GIN",
                 (object)ginType ?? DBNull.Value,
                 (object)status ?? DBNull.Value);
         }
@@ -298,9 +298,9 @@ namespace TEC_WMSAPI.Services
 
             Log.Information("Starting PutawayStatus. putawayId:{putawayId},status:{status}", putawayId, status);
 
-            Log.Information("spName", "TEC_GIRI_0109_PUTAWAY_STATUS");
+            Log.Information("spName", "TEC_RMART_0109_PUTAWAY_STATUS");
             await ExecuteNonQuery(
-                "TEC_GIRI_0109_PUTAWAY_STATUS",
+                "TEC_RMART_0109_PUTAWAY_STATUS",
                 putawayId,
                 status);
 
@@ -313,9 +313,9 @@ namespace TEC_WMSAPI.Services
         {
             Log.Information("Starting GetAllPutaway. headerId:{headerId}}", headerId);
 
-            Log.Information("spName", "TEC_GIRI_0111_GET_ALL_PUTAWAY");
+            Log.Information("spName", "TEC_RMART_0111_GET_ALL_PUTAWAY");
             return await ExecuteDataTable(
-                "TEC_GIRI_0111_GET_ALL_PUTAWAY",
+                "TEC_RMART_0111_GET_ALL_PUTAWAY",
                 headerId ?? 0);
         }
 
@@ -324,9 +324,9 @@ namespace TEC_WMSAPI.Services
         {
             Log.Information("Starting DeleteHeader. headerId:{headerId}}", headerId);
 
-            Log.Information("spName", "TEC_GIRI_0112_DELETE_HEADER");
+            Log.Information("spName", "TEC_RMART_0112_DELETE_HEADER");
             await ExecuteNonQuery(
-                "TEC_GIRI_0112_DELETE_HEADER",
+                "TEC_RMART_0112_DELETE_HEADER",
                 headerId);
 
             return "Deleted";
@@ -337,9 +337,9 @@ namespace TEC_WMSAPI.Services
         {
             Log.Information("Starting DeleteLine. lineId:{lineId}}", lineId);
 
-            Log.Information("spName", "TEC_GIRI_0113_DELETE_LINE");
+            Log.Information("spName", "TEC_RMART_0113_DELETE_LINE");
             await ExecuteNonQuery(
-                "TEC_GIRI_0113_DELETE_LINE",
+                "TEC_RMART_0113_DELETE_LINE",
                 lineId);
 
             return "Deleted";

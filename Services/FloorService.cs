@@ -40,7 +40,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("CreateOrUpdateFloor started");
 
-                string spName = "TEC_GIRI_0018_CREATE_UPDATE_FLOOR";
+                string spName = "TEC_RMART_0018_CREATE_UPDATE_FLOOR";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?,?,?)";
                 Log.Information("CreateOrUpdateFloor query:", query, "parameter:floor", floor, "floorId", floorId);
@@ -81,7 +81,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetFloor started");
 
-                string spName = "TEC_GIRI_0019_GET_FLOOR";
+                string spName = "TEC_RMART_0019_GET_FLOOR";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("GetFloor query:", query, "parameter:floorId", floorId);
@@ -116,7 +116,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetAllFloors started | WarehouseId:{WarehouseId}", warehouseId);
 
-                string spName = "TEC_GIRI_0020_GET_ALL_FLOORS";
+                string spName = "TEC_RMART_0020_GET_ALL_FLOORS";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("GetAllFloors query:", query, "parameter:warehouseId", warehouseId);
@@ -159,7 +159,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeleteFloor started | FloorId:{FloorId}", floorId);
 
-                string spName = "TEC_GIRI_0021_DELETE_FLOOR";
+                string spName = "TEC_RMART_0021_DELETE_FLOOR";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
 

@@ -46,7 +46,7 @@ namespace TEC_WMSAPI.Services
 
                 var devices = new List<DeviceDto>();
 
-                string spName = "TEC_GIRI_002_GET_ALL_DEVICE";
+                string spName = "TEC_RMART_002_GET_ALL_DEVICE";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?,?)";
                 Log.Information("GetAllDevices query:", query);
@@ -143,7 +143,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetDevice started | DeviceId:{DeviceId}", id);
 
-                string spName = "TEC_GIRI_003_GET_DEVICE";
+                string spName = "TEC_RMART_003_GET_DEVICE";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("GetDevice query:", query);
@@ -202,7 +202,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("CreateOrUpdate started | DeviceId:{DeviceId}, DeviceName:{DeviceName}", dto.DeviceId, dto.DeviceName);
 
-                string spName = "TEC_GIRI_004_DEVICE_SAVE";
+                string spName = "TEC_RMART_004_DEVICE_SAVE";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?, ?, ?, ?, ?, ?, ?, ?,?,?,?)";
                 Log.Information("CreateOrUpdate query:", query);
@@ -251,7 +251,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeleteDevice started | DeviceId:{DeviceId}", id);
 
-                string spName = "TEC_GIRI_005_DELETE_DEVICE";
+                string spName = "TEC_RMART_005_DELETE_DEVICE";
 
                 string query = $"CALL {_webDbName}.\"{spName}\"(?)";
                 Log.Information("DeleteDevice query:", query);

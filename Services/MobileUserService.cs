@@ -41,7 +41,7 @@ namespace TEC_WMSAPI.Services
                 string zones = request.zone != null ? string.Join(",", request.zone) : "";
 
                 // 7 parameters
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI008_Create_MobileUser"" (?, ?, ?, ?, ?, ?, ?)";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART008_Create_MobileUser"" (?, ?, ?, ?, ?, ?, ?)";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
 
                 cmd.Parameters.AddWithValue("@userid", request.userid);
@@ -74,7 +74,7 @@ namespace TEC_WMSAPI.Services
                 string passHash = !string.IsNullOrWhiteSpace(request.password) ? PasswordHelper.Hash(request.password) : "";
 
                 // 7 parameters
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI009_Update_MobileUser"" (?, ?, ?, ?, ?, ?, ?)";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART009_Update_MobileUser"" (?, ?, ?, ?, ?, ?, ?)";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
 
                 cmd.Parameters.AddWithValue("@userid", request.userid);
@@ -102,7 +102,7 @@ namespace TEC_WMSAPI.Services
                 using var conn = new OdbcConnection(_connection.ConnectionString);
                 await conn.OpenAsync();
 
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI010_Delete_MobileUser"" (?)";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART010_Delete_MobileUser"" (?)";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
                 cmd.Parameters.AddWithValue("@userid", userId);
 
@@ -123,7 +123,7 @@ namespace TEC_WMSAPI.Services
                 using var conn = new OdbcConnection(_connection.ConnectionString);
                 await conn.OpenAsync();
 
-                string query = $@"CALL ""{_webDbName}"".""TEC_GIRI011_GetAll_MobileUsers"" ()";
+                string query = $@"CALL ""{_webDbName}"".""TEC_RMART011_GetAll_MobileUsers"" ()";
                 using var cmd = new OdbcCommand(query, conn) { CommandType = CommandType.Text };
 
                 var users = new List<Dictionary<string, object>>();

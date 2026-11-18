@@ -46,7 +46,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("CreatePicklist started");
 
-                string sp1 = "TEC_GIRI_0040_CREATE_PICKLIST";
+                string sp1 = "TEC_RMART_0040_CREATE_PICKLIST";
                 Log.Information("CreatePicklist:spName", sp1);
                 string q1 = $"CALL {_webDbName}.\"{sp1}\"(?,?,?,?,?,?,?,?)";
                 Log.Information("CreatePicklist:query", q1);
@@ -70,7 +70,7 @@ namespace TEC_WMSAPI.Services
                 // LINE INSERT (same logic as Python)
                 if (dto.Lines != null)
                 {
-                    string sp2 = "TEC_GIRI_0041_CREATE_PICKLIST_LINE";
+                    string sp2 = "TEC_RMART_0041_CREATE_PICKLIST_LINE";
                     Log.Information("CreatePicklist:Line Level spName", sp2);
                     string q2 = $"CALL {_webDbName}.\"{sp2}\"(?,?,?,?,?,?,?,?)";
                     Log.Information("CreatePicklist:Line Level Query", q2);
@@ -109,7 +109,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("StoreScan START | Barcode: {BranchBarcode}", branchBarcode);
 
-                string sp = "TEC_GIRI_0044_STORE_SCAN";
+                string sp = "TEC_RMART_0044_STORE_SCAN";
                 Log.Information("StoreScan: spName", sp);
                 string q = $"CALL {_webDbName}.\"{sp}\"(?)";
                 Log.Information("StoreScan: Query", q);
@@ -142,7 +142,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetAllPicklist START | Type: {Type}", type);
 
-                string sp = "TEC_GIRI_0043_GET_ALL_PICKLIST";
+                string sp = "TEC_RMART_0043_GET_ALL_PICKLIST";
                 Log.Information("GetAllPicklist: spName", sp);
                 string q = $"CALL {_webDbName}.\"{sp}\"(?)";
                 Log.Information("GetAllPicklist: Query", q);
@@ -177,7 +177,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("GetPicklist START | Id: {Id}", id);
 
-                string sp = "TEC_GIRI_0042_GET_PICKLIST";
+                string sp = "TEC_RMART_0042_GET_PICKLIST";
                 Log.Information("GetPicklist: spName", sp);
                 string q = $"CALL {_webDbName}.\"{sp}\"(?)";
                 Log.Information("GetPicklist: Query", q);
@@ -212,7 +212,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeleteHeader START | Id: {Id}", id);
 
-                string sp = "TEC_GIRI_0045_DELETE_PICKLIST_HEADER";
+                string sp = "TEC_RMART_0045_DELETE_PICKLIST_HEADER";
                 Log.Information("DeleteHeader: spName", sp);
                 string q = $"CALL {_webDbName}.\"{sp}\"(?)";
                 Log.Information("DeleteHeader: Query", q);
@@ -245,7 +245,7 @@ namespace TEC_WMSAPI.Services
             {
                 Log.Information("DeleteLine START | Id: {Id}", id);
 
-                string sp = "TEC_GIRI_0046_DELETE_PICKLIST_LINE";
+                string sp = "TEC_RMART_0046_DELETE_PICKLIST_LINE";
                 Log.Information("DeleteLine: spName", sp);
                 string q = $"CALL {_webDbName}.\"{sp}\"(?)";
                 Log.Information("DeleteLine: Query", q);

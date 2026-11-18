@@ -55,11 +55,11 @@ namespace TEC_WMSAPI.Services
                 using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
 
                 var records = csv.GetRecords<CreateWarehouse>().ToList();
-                Log.Information("spName", "TEC_GIRI_0064_ADD_WAREHOUSE");
+                Log.Information("spName", "TEC_RMART_0064_ADD_WAREHOUSE");
                 foreach (var row in records)
                 {
                     await ExecuteNonQuery(
-                        "TEC_GIRI_0064_ADD_WAREHOUSE",
+                        "TEC_RMART_0064_ADD_WAREHOUSE",
 
                         row.WarehouseCode,
                         row.WarehouseName,
@@ -87,9 +87,9 @@ namespace TEC_WMSAPI.Services
                 dto.City,
                 dto.State);
 
-            Log.Information("spName", "TEC_GIRI_0065_CREATE_WAREHOUSE");
+            Log.Information("spName", "TEC_RMART_0065_CREATE_WAREHOUSE");
             await ExecuteNonQuery(
-                "TEC_GIRI_0065_CREATE_WAREHOUSE",
+                "TEC_RMART_0065_CREATE_WAREHOUSE",
                 dto.WarehouseCode,
                 dto.WarehouseName,
                 dto.City,
@@ -108,9 +108,9 @@ namespace TEC_WMSAPI.Services
                 dto.City,
                 dto.State,
                 warehouseId);
-            Log.Information("spName", "TEC_GIRI_0066_UPDATE_WAREHOUSE");
+            Log.Information("spName", "TEC_RMART_0066_UPDATE_WAREHOUSE");
             await ExecuteNonQuery(
-                "TEC_GIRI_0066_UPDATE_WAREHOUSE",
+                "TEC_RMART_0066_UPDATE_WAREHOUSE",
 
                 warehouseId,
                 dto.WarehouseCode,
@@ -126,8 +126,8 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> GetWarehouse(int warehouseId)
         {
             Log.Information("GetWarehouse started | {warehouseId}.", warehouseId);
-            Log.Information("spName", "TEC_GIRI_0067_GET_WAREHOUSE");
-            return await ExecuteDataTable("TEC_GIRI_0067_GET_WAREHOUSE", warehouseId);
+            Log.Information("spName", "TEC_RMART_0067_GET_WAREHOUSE");
+            return await ExecuteDataTable("TEC_RMART_0067_GET_WAREHOUSE", warehouseId);
 
         }
 
@@ -136,8 +136,8 @@ namespace TEC_WMSAPI.Services
         public async Task<DataTable> GetAllWarehouse()
         {
             Log.Information("GetAllWarehouse started");
-            Log.Information("spName", "TEC_GIRI_0068_GET_ALL_WAREHOUSE");
-            return await ExecuteDataTable("TEC_GIRI_0068_GET_ALL_WAREHOUSE");
+            Log.Information("spName", "TEC_RMART_0068_GET_ALL_WAREHOUSE");
+            return await ExecuteDataTable("TEC_RMART_0068_GET_ALL_WAREHOUSE");
 
         }
 
@@ -147,8 +147,8 @@ namespace TEC_WMSAPI.Services
         {
 
             Log.Information("DeleteWarehouse started | {warehouseId}.", warehouseId);
-            Log.Information("spName", "TEC_GIRI_0069_DELETE_WAREHOUSE");
-            await ExecuteNonQuery("TEC_GIRI_0069_DELETE_WAREHOUSE", warehouseId);
+            Log.Information("spName", "TEC_RMART_0069_DELETE_WAREHOUSE");
+            await ExecuteNonQuery("TEC_RMART_0069_DELETE_WAREHOUSE", warehouseId);
 
             return "Deleted";
         }
