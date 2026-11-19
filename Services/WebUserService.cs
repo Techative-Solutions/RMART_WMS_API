@@ -26,7 +26,7 @@ namespace TEC_WMSAPI.Services
         public WebUserService(OdbcConnection connection, IConfiguration configuration, JwtHelper jwt)
         {
             _connection = connection;
-            _webDbName = configuration.GetValue<string>("DBName:WebDbName") ?? "GIRI_WMS";
+            _webDbName = configuration.GetValue<string>("DBName:WebDbName") ?? "RMART_WMS";
             _jwt = jwt;
         }
 
