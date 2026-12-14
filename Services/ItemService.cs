@@ -1,4 +1,4 @@
-﻿using ClosedXML.Excel;
+using ClosedXML.Excel;
 using Serilog;
 using System.Data;
 using System.Data.Odbc;
@@ -26,6 +26,10 @@ namespace TEC_WMSAPI.Services
         Task<string> DeleteCapacity(int capacityId);
 
         Task<ApiRes> UploadItems(IFormFile file);
+
+        Task<string> RefreshItems();
+
+        Task<DataTable> GetItemDetailsByCode(string itemCode);
 
         Task<List<LocationDetails>> GetLocationDetails(string itemCode);
 
@@ -427,6 +431,45 @@ namespace TEC_WMSAPI.Services
                 };
             }
         }
+
+        // ================= RefreshItems =================
+        public async Task<string> RefreshItems()
+        {
+            Log.Information("RefreshItems started | Syncing from live SAP OITM to WMS ITEM");
+            Log.Information("spName: TEC_RMART_SYNC_ITEMS");
+            string query = $"CALL {_webDbName}.\"TEC_RMART_SYNC_ITEMS\"()";
+
+            using OdbcConnection conn = new OdbcConnection(_connection.ConnectionString);
+            await conn.OpenAsync();
+            Log.Information("Database connection opened successfully for SP: TEC_RMART_SYNC_ITEMS");
+
+            using OdbcCommand cmd = new OdbcCommand(query, conn);
+            await cmd.ExecuteNonQueryAsync();
+
+            Log.Information("RefreshItems completed successfully");
+            return "Items synchronized successfully";
+        }
+
+        // ================= GetItemDetailsByCode =================
+        public async Task<DataTable> GetItemDetailsByCode(string itemCode)
+        {
+            Log.Information("GetItemDetailsByCode started | ItemCode: {ItemCode}", itemCode);
+            string spName = "TEC_RMART_GET_ITEM_DETAILS";
+            string query = $"CALL {_webDbName}.\"{spName}\"(?)";
+
+            using OdbcConnection conn = new OdbcConnection(_connection.ConnectionString);
+            await conn.OpenAsync();
+
+            using OdbcCommand cmd = new OdbcCommand(query, conn);
+            cmd.Parameters.AddWithValue("@itemCode", itemCode);
+
+            DataTable dt = new DataTable();
+            using OdbcDataAdapter da = new OdbcDataAdapter(cmd);
+            da.Fill(dt);
+            Log.Information("GetItemDetailsByCode completed successfully | ItemCode: {ItemCode}, RecordCount: {Count}", itemCode, dt.Rows.Count);
+            return dt;
+        }
+
         public async Task<int> BulkInsertAsync(OdbcConnection connection, string tableName, DataTable data, string funcName)
         {
             int insertedCount = 0;

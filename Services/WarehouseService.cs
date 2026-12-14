@@ -1,4 +1,4 @@
-﻿using CsvHelper;
+using CsvHelper;
 using Serilog;
 using System.Data;
 using System.Data.Common;
@@ -22,6 +22,8 @@ namespace TEC_WMSAPI.Services
         Task<DataTable> GetAllWarehouse();
 
         Task<string> DeleteWarehouse(int warehouseId);
+
+        Task<string> RefreshWarehouses();
 
         Task<List<Dictionary<string, object>>> GetOperationsData(string userName);
 
@@ -151,6 +153,17 @@ namespace TEC_WMSAPI.Services
             await ExecuteNonQuery("TEC_RMART_0069_DELETE_WAREHOUSE", warehouseId);
 
             return "Deleted";
+        }
+
+        // ================= RefreshWarehouses =================
+
+        public async Task<string> RefreshWarehouses()
+        {
+            Log.Information("RefreshWarehouses started | Syncing from live SAP OWHS to WMS WAREHOUSE");
+            Log.Information("spName", "TEC_RMART_SYNC_WAREHOUSES");
+            await ExecuteNonQuery("TEC_RMART_SYNC_WAREHOUSES");
+
+            return "Warehouses synchronized successfully";
         }
 
         public async Task<List<Dictionary<string, object>>> GetOperationsData(string userName)

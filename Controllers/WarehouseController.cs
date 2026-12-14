@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -145,6 +145,17 @@ namespace TEC_WMSAPI.Controllers
         public async Task<IActionResult> Delete(int id)
         {
             return Ok(await _service.DeleteWarehouse(id));
+        }
+
+        [HttpGet("refresh_warehouse")]
+        public async Task<IActionResult> Refresh()
+        {
+            var result = await _service.RefreshWarehouses();
+            return Ok(new
+            {
+                status = true,
+                message = result
+            });
         }
 
         [HttpGet("GetOperationsData")]

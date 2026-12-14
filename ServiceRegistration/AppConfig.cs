@@ -1,4 +1,4 @@
-﻿using TEC_WMSAPI.Services;
+using TEC_WMSAPI.Services;
 using TEC_WMSAPI.Services.TEC_WMSAPI.Services;
 
 namespace TEC_WMSAPI.ServiceRegistration
@@ -18,6 +18,7 @@ namespace TEC_WMSAPI.ServiceRegistration
             services.AddScoped<IFloorService, FloorService>();
             services.AddScoped<ILayerService, LayerService>();
             services.AddScoped<IItemService, ItemService>();
+            services.AddScoped<IBinService, BinService>();
             services.AddScoped<IGINService, GinService>();
             services.AddScoped<IUserService, UserService>();
             return services;
